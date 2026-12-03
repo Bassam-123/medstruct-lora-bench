@@ -1,0 +1,15 @@
+{
+  "run_name": "lora_fp16_qwen2.5_3b",
+  "mlflow_run_id": "6fc88b2befeb46adb2600cb89f4af03a",
+  "model_name": "Qwen/Qwen2.5-3B-Instruct",
+  "quantization": "none",
+  "dtype": "fp16",
+  "trainable_params": 29933568,
+  "total_params": 3115872256,
+  "trainable_pct": 0.9607,
+  "peak_vram_mb": 9081.21,
+  "wall_time_sec": 1623.65,
+  "train_loss": 0.0313,
+  "eval_loss": 0.0105,
+  "adapter_dir": "runs/lora_fp16_3b/adapter"
+}

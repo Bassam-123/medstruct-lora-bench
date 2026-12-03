@@ -1,0 +1,46 @@
+experiment_name: medstruct-lora-vs-qlora
+run_name: lora_fp16_qwen2.5_7b_2gpu
+model_name: Qwen/Qwen2.5-7B-Instruct
+output_dir: runs/lora_fp16_7b_2gpu
+mlflow_tracking_uri: sqlite:///mlflow.db
+
+# Shards 7B fp16 weights across 2x 16GB RTX Quadro 5000 GPUs
+quantization: none
+dtype: fp16
+attn_implementation: sdpa
+device_map: balanced
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+data:
+  train_path: data/processed/train.jsonl
+  val_path: data/processed/val.jsonl
+  test_path: data/processed/test.jsonl
+  max_seq_length: 1024
+
+training:
+  seed: 42
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 16
+  learning_rate: 2.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  optim: adamw_torch
+  gradient_checkpointing: true
+  logging_steps: 10
+  eval_steps: 25
+  save_steps: 25

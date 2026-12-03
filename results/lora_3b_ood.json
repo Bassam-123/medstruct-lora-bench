@@ -1,0 +1,22 @@
+{
+  "num_examples": 40,
+  "json_parse_rate": 1.0,
+  "schema_compliance_rate": 1.0,
+  "finding_precision": 0.9672,
+  "finding_recall": 0.9365,
+  "finding_f1": 0.9516,
+  "canonical_finding_precision": 0.9672,
+  "canonical_finding_recall": 0.9365,
+  "canonical_finding_f1": 0.9516,
+  "severity_accuracy_on_matched": 1.0,
+  "follow_up_accuracy": 1.0,
+  "hallucination_sample_rate": 0.1,
+  "unsupported_hallucination_sample_rate": 0.0,
+  "tp": 118,
+  "fp": 4,
+  "fn": 8,
+  "mean_latency_sec": 8.5115,
+  "p95_latency_sec": 9.6397,
+  "num_shots": 0,
+  "eval_path": "data/processed/test_ood.jsonl"
+}

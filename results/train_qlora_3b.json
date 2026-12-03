@@ -1,0 +1,15 @@
+{
+  "run_name": "qlora_nf4_qwen2.5_3b",
+  "mlflow_run_id": "6cf83428d5334760b94f213ed2af9559",
+  "model_name": "Qwen/Qwen2.5-3B-Instruct",
+  "quantization": "nf4",
+  "dtype": "fp16",
+  "trainable_params": 29933568,
+  "total_params": 1728606208,
+  "trainable_pct": 1.7317,
+  "peak_vram_mb": 5550.67,
+  "wall_time_sec": 1751.93,
+  "train_loss": 0.0295,
+  "eval_loss": 0.0088,
+  "adapter_dir": "runs/qlora_nf4_3b/adapter"
+}
